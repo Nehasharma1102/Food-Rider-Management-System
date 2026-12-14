@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery Rider Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🍔</div>
+            <div>
+                Food<span>Delivery</span>
+                <small>Rider MANAGEMENT</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="nav" id="nav">
+            <button class="active" data-page="dashboard">
+                <span class="ico">▦</span> Dashboard
+            </button>
+
+            <button data-page="customers">
+                <span class="ico">♙</span> Customers
+            </button>
+
+            <button data-page="restaurants">
+                <span class="ico">♨</span> Restaurants
+            </button>
+
+            <button data-page="menu">
+                <span class="ico">☷</span> Menu Items
+            </button>
+
+            <button data-page="riders">
+                <span class="ico">🛵</span> Riders
+            </button>
+
+            <button data-page="orders">
+                <span class="ico">▤</span> Orders
+            </button>
+
+            <button data-page="assignment">
+                <span class="ico">📋</span> Order Assignment
+            </button>
+
+            <button data-page="deliveries">
+                <span class="ico">➜</span> Deliveries
+            </button>
+
+            <button data-page="earnings">
+                <span class="ico">₹</span> Rider Earnings
+            </button>
+
+            <button data-page="payments">
+                <span class="ico">💳</span> Payments
+            </button>
+        </nav>
+
+       
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <div class="crumb">
+                    Home / <span id="crumb">Dashboard</span>
+                </div>
+                <h1 id="heading">Dashboard Overview</h1>
+            </div>
+
+            <div class="admin">
+                <div class="avatar">A</div>
+                <div>
+                    <b>Admin</b>
+                    <div class="admin-role">Administrator</div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="intro">
+                <div>
+                    <h2>Welcome to Food Delivery Rider Management System 👋</h2>
+                    <p>Manage orders, riders and delivery operations in one place.</p>
+                </div>
+
+                <button class="btn" onclick="showPage('orders')">
+                    View Orders →
+                </button>
+            </div>
+            <div class="chart-container">
+                <h2>Monthly Revenue Analytics</h2>
+                <canvas id="revenueChart"></canvas>
+            </div>
+
+            <div class="cards" id="summary"></div>
+
+            <div class="grid2">
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Recent Orders</h3>
+                            <div class="panel-sub">Latest order activity</div>
+                        </div>
+
+                        <button class="btn" onclick="showPage('orders')">
+                            All Orders
+                        </button>
+                    </div>
+
+                    <div id="recent"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h3>Rider Availability</h3>
+                            <div class="panel-sub">Current rider status</div>
+                        </div>
+                    </div>
+
+                    <div id="availability"></div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>Project Information</h3>
+                </div>
+
+                <p class="project-info">
+                    Food Delivery Rider Management System manages
+                    customers, restaurants, menu items, riders,
+                    orders, order assignments, deliveries, rider
+                    earnings and payments.
+                </p>
+
+                <div class="note">
+                    Database: MySQL | DBMS Mini Project
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section class="page" id="customers">
+
+            <div class="intro">
+                <div>
+                    <h2>Customer Management</h2>
+                    <p>Manage customer details and delivery addresses.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>All Customers</h3>
+
+                    <input class="search"
+                           placeholder="Search customers..."
+                           oninput="renderTable('customers',this.value)">
+                </div>
+
+                <div id="table-customers"></div>
+            </div>
+
+        </section>
+
+        <!-- RESTAURANTS -->
+        <section class="page" id="restaurants">
+
+            <div class="intro">
+                <div>
+                    <h2>Restaurant Management</h2>
+                    <p>Manage registered restaurants.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>All Restaurants</h3>
+
+                    <input class="search"
+                           placeholder="Search restaurants..."
+                           oninput="renderTable('restaurants',this.value)">
+                </div>
+
+                <div id="table-restaurants"></div>
+            </div>
+
+        </section>
+
+        <!-- MENU ITEMS -->
+        <section class="page" id="menu">
+
+            <div class="intro">
+                <div>
+                    <h2>Menu Items</h2>
+                    <p>Restaurant-wise food items and prices.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>Available Menu Items</h3>
+
+                    <input class="search"
+                           placeholder="Search menu..."
+                           oninput="renderTable('menu',this.value)">
+                </div>
+
+                <div id="table-menu"></div>
+            </div>
+
+        </section>
+
+        <!-- RIDERS -->
+        <section class="page" id="riders">
+
+            <div class="intro">
+                <div>
+                    <h2>Rider Management</h2>
+                    <p>Manage rider details and availability.</p>
+                </div>
+
+                <button class="btn" onclick="openRiderModal()">
+                    + Add Rider
+                </button>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <h3>Registered Riders</h3>
+
+                    <input class="search"
+                           placeholder="Search riders..."
+                           oninput="renderTable('riders',this.value)">
+                </div>
+
+                <div id="table-riders"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ORDERS -->
+        <section class="page" id="orders">
+
+            <div class="intro">
+                <div>
+                    <h2>Order Management</h2>
+                    <p>Add and manage customer food orders.</p>
+                </div>
+
+                <button class="btn" onclick="openOrderModal()">
+                    + Add New Order
+                </button>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <h3>All Orders</h3>
+
+                    <input class="search"
+                           placeholder="Search orders..."
+                           oninput="renderTable('orders',this.value)">
+                </div>
+
+                <div id="table-orders"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ORDER ASSIGNMENT -->
+        <section class="page" id="assignment">
+
+            <div class="intro">
+                <div>
+                    <h2>Order Assignment</h2>
+                    <p>Assign available delivery riders to customer orders.</p>
+                </div>
+
+                <button class="btn" onclick="openAssignModal()">
+                    + Assign Rider
+                </button>
+            </div>
+
+            <div class="cards" id="assignment-summary"></div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h3>Pending Orders</h3>
+                        <div class="panel-sub">
+                            Orders waiting for rider assignment
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pending-orders"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h3>Rider Assignment Records</h3>
+                        <div class="panel-sub">
+                            Assigned orders and rider details
+                        </div>
+                    </div>
+                </div>
+
+                <div id="assignment-table"></div>
+
+            </div>
+
+        </section>
+
+        <!-- DELIVERIES -->
+        <section class="page" id="deliveries">
+
+            <div class="intro">
+                <div>
+                    <h2>Delivery Management</h2>
+                    <p>Track rider assignments and delivery status.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <h3>Delivery Records</h3>
+
+                    <input class="search"
+                           placeholder="Search deliveries..."
+                           oninput="renderTable('deliveries',this.value)">
+                </div>
+
+                <div id="table-deliveries"></div>
+
+            </div>
+
+        </section>
+
+        <!-- RIDER EARNINGS -->
+        <section class="page" id="earnings">
+
+            <div class="intro">
+                <div>
+                    <h2>Rider Earnings</h2>
+                    <p>Calculate and monitor delivery rider earnings.</p>
+                </div>
+            </div>
+
+            <div class="cards" id="earnings-summary"></div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h3>Rider-wise Earnings</h3>
+                        <div class="panel-sub">
+                            Total earnings from completed deliveries
+                        </div>
+                    </div>
+                </div>
+
+                <div id="table-earnings"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <h3>Delivery Earning Details</h3>
+                </div>
+
+                <div id="earning-details"></div>
+
+            </div>
+
+        </section>
+
+        <!-- PAYMENTS -->
+        <section class="page" id="payments">
+
+            <div class="intro">
+                <div>
+                    <h2>Payment Management</h2>
+                    <p>Manage order payment records and payment status.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+                    <h3>All Payments</h3>
+
+                    <input class="search"
+                           placeholder="Search payments..."
+                           oninput="renderTable('payments',this.value)">
+                </div>
+
+                <div id="table-payments"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ADD RIDER MODAL -->
+<div class="modal" id="riderModal">
+
+    <div class="modal-box">
+
+        <h3>Add New Rider</h3>
+
+        <label>Rider Name</label>
+        <input id="rName" type="text"
+               placeholder="Enter rider name">
+
+        <label>Phone Number</label>
+        <input id="rPhone" type="tel"
+               placeholder="Enter phone number">
+
+        <label>Vehicle Type</label>
+        <select id="rVehicle">
+            <option value="Bike">Bike</option>
+            <option value="Scooter">Scooter</option>
+        </select>
+
+        <label>Vehicle Number</label>
+        <input id="rNumber" type="text"
+               placeholder="MH26AB1234">
+
+        <div class="modal-actions">
+
+            <button class="btn cancel-btn"
+                    onclick="closeRiderModal()">
+                Cancel
+            </button>
+
+            <button class="btn" onclick="addRider()">
+                Save Rider
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADD ORDER MODAL -->
+<div class="modal" id="orderModal">
+
+    <div class="modal-box">
+
+        <h3>Add New Order</h3>
+
+        <label>Select Customer</label>
+        <select id="orderCustomer">
+            <option value="">Select Customer</option>
+        </select>
+
+        <label>Select Restaurant</label>
+        <select id="orderRestaurant">
+            <option value="">Select Restaurant</option>
+        </select>
+
+        <label>Order Amount (₹)</label>
+        <input id="orderAmount" type="number"
+               min="1" placeholder="Enter order amount">
+
+        <label>Order Date</label>
+        <input id="orderDate" type="date">
+
+        <div class="modal-actions">
+
+            <button class="btn cancel-btn"
+                    onclick="closeOrderModal()">
+                Cancel
+            </button>
+
+            <button class="btn" onclick="addOrder()">
+                Save Order
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ASSIGN RIDER MODAL -->
+<div class="modal" id="assignModal">
+
+    <div class="modal-box">
+
+        <h3>Assign Rider to Order</h3>
+
+        <label>Select Order</label>
+        <select id="assignOrder">
+            <option value="">Select Pending Order</option>
+        </select>
+
+        <label>Select Available Rider</label>
+        <select id="assignRider">
+            <option value="">Select Available Rider</option>
+        </select>
+
+        <label>Delivery Fee (₹)</label>
+        <input id="deliveryFee" type="number"
+               min="0" placeholder="Enter delivery fee">
+
+        <div class="modal-actions">
+
+            <button class="btn cancel-btn"
+                    onclick="closeAssignModal()">
+                Cancel
+            </button>
+
+            <button class="btn" onclick="assignRiderToOrder()">
+                Assign Order
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
